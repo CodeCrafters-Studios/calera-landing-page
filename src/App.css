@@ -91,7 +91,7 @@
 }
 
 .nav-links a:hover {
-  color: #2E7D32;
+  color: #64748B;
 }
 
 .nav-cta {
@@ -213,7 +213,7 @@
 }
 
 .btn-primary:hover {
-  background: #2E7D32;
+  background: #64748B;
   transform: translateY(-1px);
 }
 
@@ -234,8 +234,42 @@
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: 20px;
+  gap: 0;
   margin-top: 60px;
+}
+
+.hero-phone-arrival {
+  flex: 0 0 auto;
+  position: relative;
+}
+
+.hero-phone-arrival:not(:last-child) {
+  margin-right: clamp(-42px, -3vw, -12px);
+}
+
+.hero-phone-arrival--left,
+.hero-phone-arrival--right {
+  z-index: 1;
+}
+
+.hero-phone-arrival--center {
+  z-index: 2;
+}
+
+.hero-phone-screen {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+
+.hero-phone-screen--side {
+  width: clamp(110px, 20vw, 240px);
+}
+
+.hero-phone-screen--center {
+  position: relative;
+  z-index: 2;
+  width: clamp(150px, 24vw, 280px);
 }
 
 .phone-frame {
@@ -647,7 +681,7 @@
 }
 
 .faq-item-button:hover {
-  color: #2E7D32;
+  color: #64748B;
 }
 
 .faq-icon-mark {
@@ -728,8 +762,30 @@
     align-items: center;
   }
 
+  .hero-phone-arrival--left {
+    margin-bottom: 70px;
+  }
+
+  .hero-phone-arrival:not(:last-child) {
+    margin-right: 0;
+  }
+
+  .hero-phone-screen--side {
+    width: min(240px, 68vw);
+  }
+
+  .hero-phone-screen--center {
+    width: min(280px, 78vw);
+  }
+
   .nav-links {
     display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-phones-grid {
+    margin-top: 44px;
   }
 }
 

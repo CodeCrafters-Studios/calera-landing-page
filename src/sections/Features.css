@@ -1,0 +1,95 @@
+.features__grid {
+  display: grid;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.features__tile {
+  --phone-w: 250px;
+  --phone-shadow: 0.16;
+
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 0;
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--surface-muted);
+}
+
+/* The Assistant screen is black, so its tile is too. */
+.features__tile--assistant {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.features__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.features__name {
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.features__tile--assistant .features__name {
+  color: inherit;
+}
+
+.features__badge {
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.features__text {
+  max-width: 20em;
+  margin: 8px 0 28px;
+  text-wrap: balance;
+}
+
+/* Runs off the bottom edge of the tile. The crop keeps the main content of all three screens. */
+.features__phone {
+  height: calc(var(--phone-w) * 1.36);
+  /* Pushes phones to one shared line when the texts differ in length. */
+  margin: auto auto 0;
+}
+
+@media (min-width: 768px) {
+  .features__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .features__tile {
+    --phone-w: 180px;
+
+    padding: 24px 20px 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .features__grid {
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .features__tile {
+    --phone-w: 240px;
+
+    padding: 32px 28px 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .features__tile {
+    --phone-w: 264px;
+  }
+}

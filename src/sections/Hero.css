@@ -1,0 +1,238 @@
+/*
+ * A column: copy, stage, base. The stage takes whatever height is left and is a size container, so the phone
+ * is sized from the real free space (cqh). The phone runs past the stage and the base covers its lower part.
+ */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: clamp(640px, 100svh, 900px);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.hero__copy {
+  flex: none;
+  padding: 88px var(--gutter) 0;
+  color: var(--ink);
+  text-align: center;
+}
+
+.hero__title {
+  font-size: var(--text-h1);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.hero__text {
+  margin: 10px auto 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  text-wrap: balance;
+}
+
+.hero__stage {
+  /* Word size, and how much of the word shows above the phone. */
+  --word: min(34.5cqw, 145cqh);
+  --phone-top: calc(var(--word) * 0.6);
+  --phone-w: clamp(220px, min(62cqw, (100cqh - var(--phone-top)) * 0.8), 350px);
+
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 20px;
+  container-type: size;
+}
+
+.hero__wordmark {
+  position: absolute;
+  /* Lifts the line box so the top of the "l" sits at the top of the stage. */
+  top: calc(var(--word) * -0.135);
+  left: 50%;
+  /* Quiet on purpose: the headline, the phone and the white labels must stay in front of it. */
+  color: var(--line-light);
+  font-size: var(--word);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  white-space: nowrap;
+  /* The extra shift offsets the tracking after the last letter. */
+  transform: translateX(calc(-50% - 0.013em));
+  user-select: none;
+}
+
+.hero__device {
+  position: absolute;
+  top: var(--phone-top);
+  left: 50%;
+  width: var(--phone-w);
+  margin-left: calc(var(--phone-w) / -2);
+}
+
+/* Position on the outer element, tilt on the inner one. */
+.hero__label {
+  position: absolute;
+}
+
+.hero__label-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.hero__label-card::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot);
+  content: '';
+}
+
+/* On phones there is no room beside the device, so labels sit 12px from the screen edge and lap over it. */
+.hero__label--calories {
+  --dot: var(--calories);
+
+  top: calc(var(--phone-w) * 0.24);
+  left: calc((var(--phone-w) - 100cqw) / 2 + 12px);
+}
+
+.hero__label--protein {
+  --dot: var(--protein);
+
+  top: calc(var(--phone-w) * 1.1);
+  right: calc((var(--phone-w) - 100cqw) / 2 + 12px);
+}
+
+.hero__label--carbs {
+  --dot: var(--carbs);
+}
+
+.hero__label--fat {
+  --dot: var(--fat);
+}
+
+.hero__label--carbs,
+.hero__label--fat {
+  display: none;
+}
+
+.hero__label--calories .hero__label-card,
+.hero__label--fat .hero__label-card {
+  transform: rotate(-3deg);
+}
+
+.hero__label--protein .hero__label-card,
+.hero__label--carbs .hero__label-card {
+  transform: rotate(3deg);
+}
+
+.hero__base {
+  --arc-h: clamp(36px, 7vw, 104px);
+
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px var(--gutter) 20px;
+  color: var(--ink);
+}
+
+.hero__arc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--arc-h);
+}
+
+/* Solid black below the curve, overlapping its flat bottom strip and the hero edge so no hairline shows. */
+.hero__base::before {
+  position: absolute;
+  inset: calc(var(--arc-h) - 2px) 0 -1px;
+  background: var(--ink);
+  content: '';
+}
+
+.hero__base > .button,
+.hero__note {
+  position: relative;
+}
+
+.hero__note {
+  color: var(--on-ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .hero__copy {
+    padding-top: clamp(84px, 11.5svh, 104px);
+  }
+
+  .hero__text {
+    font-size: var(--text-body);
+  }
+
+  .hero__stage {
+    --phone-top: calc(var(--word) * 0.3);
+  }
+
+  .hero__label--calories {
+    right: calc(100% + 16px);
+    left: auto;
+  }
+
+  .hero__label--protein {
+    right: auto;
+    left: calc(100% + 16px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__stage {
+    --phone-top: min(var(--word) * 0.15, 14cqh);
+  }
+
+  .hero__label--carbs,
+  .hero__label--fat {
+    display: block;
+  }
+
+  .hero__label-card {
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-size: 1rem;
+  }
+
+  .hero__label--calories {
+    top: 16%;
+    right: calc(100% + 28px);
+  }
+
+  .hero__label--protein {
+    top: 10%;
+    left: calc(100% + 28px);
+  }
+
+  .hero__label--carbs {
+    top: 38%;
+    right: calc(100% + 44px);
+  }
+
+  .hero__label--fat {
+    top: 34%;
+    left: calc(100% + 48px);
+  }
+}

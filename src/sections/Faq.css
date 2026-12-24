@@ -1,0 +1,71 @@
+.faq {
+  padding-bottom: var(--section-space);
+}
+
+.faq__layout {
+  display: grid;
+  gap: 28px;
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__question {
+  position: relative;
+  display: block;
+  padding: 20px 44px 20px 0;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus and minus drawn with two bars, so screen readers have nothing to announce. */
+.faq__question::before,
+.faq__question::after {
+  position: absolute;
+  top: calc(50% - 1px);
+  right: 8px;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  content: '';
+}
+
+.faq__question::after {
+  transform: rotate(90deg);
+}
+
+.faq__item[open] .faq__question::after {
+  display: none;
+}
+
+.faq__answer {
+  max-width: 36em;
+  padding: 0 44px 24px 0;
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .faq__layout {
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+  }
+
+  /* Lines the first question up with the heading. */
+  .faq__item:first-child .faq__question {
+    padding-top: 12px;
+  }
+
+  .faq__item:first-child .faq__question::before,
+  .faq__item:first-child .faq__question::after {
+    top: calc(50% - 5px);
+  }
+}

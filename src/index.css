@@ -1,68 +1,211 @@
 :root {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  
-  --bg-color: #FFFFFF;
-  --bg-muted: #F7F9F6;
-  --border-color: #E2E8F0;
-  --border-light: #ECEFF1;
-  
-  --text-primary: #000000;
-  --text-secondary: #90A4AE;
-  --text-muted: #B0BEC5;
-  
-  /* Semantic Product Data Colors */
-  --color-calories: #2E7D32;
-  --color-protein: #FFA726;
-  --color-carbs: #2EC4B6;
-  --color-fat: #FF6448;
-  
-  /* Party Tracking Colors */
-  --color-party-blue: #3897FF;
-  --color-party-pink: #F44380;
-  --color-party-green: #00C98B;
-  --color-party-cyan: #08B9D2;
+  /* Same values as calera-mobile/lib/core/theme/app_colors.dart. */
+  --surface: #ffffff;
+  --surface-muted: #f7f9f6;
 
-  font-family: var(--font-sans);
-  color: var(--text-primary);
-  background-color: var(--bg-color);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  --ink: #000000;
+  --ink-soft: #0f172a;
+  --line: #e2e8f0;
+  --line-light: #eceff1;
+  /* Secondary text on black: 8.0:1. */
+  --on-ink-muted: #90a4ae;
+  /* White backgrounds only: 4.76:1 there, below AA on anything darker. */
+  --ink-muted: #64748b;
+
+  /* Dots only, never text. */
+  --calories: #2e7d32;
+  --protein: #ffa726;
+  --carbs: #2ec4b6;
+  --fat: #ff6448;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-accent: 'Instrument Serif', Georgia, serif;
+  --text-h1: clamp(2.75rem, min(7vw, 10svh), 5.5rem);
+  --text-h2: clamp(2rem, 4vw, 3.25rem);
+  --text-body: 1.0625rem;
+
+  --section-space: clamp(64px, 7.5vw, 104px);
+  --container: 1120px;
+  --gutter: 20px;
+  --radius-tile: 24px;
+  --radius-full: 999px;
+
+  color-scheme: light;
 }
 
-*, *::before, *::after {
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 html {
-  scroll-behavior: smooth;
-  font-size: 16px;
+  /* Sections already have top padding; this only clears the fixed nav. */
+  scroll-padding-top: 24px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
-  margin: 0;
   min-width: 320px;
-  background-color: var(--bg-color);
-  color: var(--text-primary);
-  overflow-x: hidden;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: color 0.2s ease, opacity 0.2s ease;
 }
 
-button {
-  font-family: inherit;
-  border: none;
-  background: none;
-  cursor: pointer;
+ul {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
 }
 
 img {
   max-width: 100%;
-  display: block;
+  height: auto;
+}
+
+/* Serif accent phrase. Instrument Serif has a smaller x-height than Inter, so it is scaled up to match. */
+.accent {
+  font-family: var(--font-accent);
+  font-size: 1.16em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  word-spacing: 0.06em;
+  line-height: 0;
+  white-space: nowrap;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Neighbouring sections are all white, so only the top is padded. */
+.section {
+  padding-top: var(--section-space);
+}
+
+.section__title {
+  color: var(--ink);
+  font-size: var(--text-h2);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.section__title--center {
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.button--large {
+  min-height: 52px;
+  padding: 0 30px;
+  font-size: var(--text-body);
+}
+
+.button:hover {
+  background: #1e293b;
+}
+
+/* For use on black. */
+.button--inverse {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.button--inverse:hover {
+  background: var(--line);
+}
+
+.button--inverse:focus-visible {
+  outline-color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Focused only by the skip link, so a ring around the whole page adds nothing. */
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 20;
+  padding: 14px 22px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.skip-link:focus-visible {
+  outline-offset: -6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .button,
+  .nav__link {
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
 }

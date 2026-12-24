@@ -1,0 +1,159 @@
+.how__steps {
+  display: grid;
+  gap: 48px;
+  margin-top: 40px;
+  list-style: none;
+}
+
+.how__step {
+  display: grid;
+  gap: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.how__number {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.how__name {
+  margin-top: 6px;
+  color: var(--ink);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.how__text {
+  max-width: 28em;
+  margin-top: 8px;
+  text-wrap: balance;
+}
+
+.how__inline-panel {
+  --phone-w: 210px;
+  --phone-shadow: 0.16;
+
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--surface-muted);
+}
+
+.how__sticky-column {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .how__step {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .how__layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .how__steps {
+    gap: 0;
+    margin-top: 56px;
+  }
+
+  .how__step {
+    display: block;
+    min-height: 290px;
+    padding-top: 24px;
+    transition: border-color 0.3s ease;
+  }
+
+  .how__step:last-child {
+    min-height: 250px;
+  }
+
+  .how__step--active {
+    border-color: var(--ink);
+  }
+
+  .how__name {
+    font-size: 2.25rem;
+  }
+
+  .how__number,
+  .how__name,
+  .how__text {
+    color: var(--ink-muted);
+    transition: color 0.3s ease;
+  }
+
+  .how__step--active .how__number,
+  .how__step--active .how__name,
+  .how__step--active .how__text {
+    color: var(--ink);
+  }
+
+  .how__inline-panel {
+    display: none;
+  }
+
+  .how__sticky-column {
+    display: block;
+  }
+
+  .how__sticky-panel {
+    --panel-h: min(620px, 100svh - 128px);
+    /* A framed screen is 2.11 times as tall as it is wide. */
+    --phone-shadow: 0.16;
+    --phone-w: calc((var(--panel-h) - 80px) / 2.11);
+
+    position: sticky;
+    /* Centred, but never under the nav. */
+    top: max(96px, (100svh - var(--panel-h)) / 2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--panel-h);
+    overflow: hidden;
+    border-radius: var(--radius-tile);
+    background: var(--surface-muted);
+  }
+
+  .how__screens {
+    display: grid;
+  }
+
+  .how__screen {
+    grid-area: 1 / 1;
+    opacity: 0;
+  }
+
+  .how__screen--previous {
+    z-index: 1;
+    opacity: 1;
+  }
+
+  .how__screen--active {
+    z-index: 2;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how__step,
+  .how__number,
+  .how__name,
+  .how__text,
+  .how__screen {
+    transition: none;
+  }
+}

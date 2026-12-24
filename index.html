@@ -2,13 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Calera — Smarter nutrition, beautifully simple.</title>
-    <meta name="description" content="Track calories, understand your nutrition, plan your meals, and make progress with Calera." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Calera: Snap it. Know it.</title>
+    <meta name="description" content="Take a photo of your meal. Calera estimates the calories, protein, carbs and fat." />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Keep imagesizes in sync with HERO_SIZES in src/sections/Hero.tsx, or the browser downloads two files. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      imagesrcset="/src/assets/screens/scan-result-428.webp 428w, /src/assets/screens/scan-result-856.webp 856w"
+      imagesizes="(min-width: 768px) 340px, 62vw"
+      fetchpriority="high"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

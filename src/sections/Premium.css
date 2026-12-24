@@ -1,0 +1,95 @@
+.premium__table {
+  width: 100%;
+  max-width: 880px;
+  margin: 36px auto 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.premium__table th,
+.premium__table td {
+  position: relative;
+  height: 64px;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  vertical-align: middle;
+  text-wrap: balance;
+}
+
+.premium__table thead th {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.premium__table tbody th {
+  padding-left: 0;
+  font-weight: 500;
+  text-align: left;
+}
+
+.premium__table tr > :first-child {
+  width: 36%;
+}
+
+.premium__table .premium__plus {
+  border-bottom-color: #2b2f36;
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.premium__table thead .premium__plus {
+  border-radius: var(--radius-tile) var(--radius-tile) 0 0;
+}
+
+.premium__table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.premium__table tbody tr:last-child .premium__plus {
+  border-radius: 0 0 var(--radius-tile) var(--radius-tile);
+}
+
+.premium__icon {
+  width: 20px;
+  height: 20px;
+  margin: 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.premium__notes {
+  margin-top: 24px;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .premium__table {
+    margin-top: 48px;
+    font-size: 1rem;
+  }
+
+  .premium__table th,
+  .premium__table td {
+    padding: 12px 20px;
+  }
+
+  .premium__table thead th {
+    font-size: 1.25rem;
+  }
+
+  .premium__table tr > :first-child {
+    width: 40%;
+  }
+}

@@ -46,11 +46,6 @@ export function Premium() {
             ))}
           </tbody>
         </table>
-        <div className="premium__notes">
-          {PREMIUM.notes.map((note) => (
-            <p key={note}>{note}</p>
-          ))}
-        </div>
       </Reveal>
     </section>
   );

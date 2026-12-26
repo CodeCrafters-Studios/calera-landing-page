@@ -15,15 +15,16 @@ export const HERO = {
   title: 'Snap it.',
   titleAccent: 'Know it.',
   text: 'Take a photo of your meal. Calera estimates the calories, protein, carbs and fat.',
-  note: 'Coming to iPhone and Android.',
+  /** Shown as "Coming to [App Store logo] and [Google Play logo]". */
+  note: ['Coming to', 'and'],
   phoneAlt: 'Calera scan result for a shrimp poke bowl: 680 kcal, 52g protein, 46g carbs and 28g fat.',
   labels: [
-    { id: 'calories', text: '680 kcal' },
-    { id: 'protein', text: 'Protein 52g' },
-    { id: 'carbs', text: 'Carbs 46g' },
-    { id: 'fat', text: 'Fat 28g' },
+    { id: 'calories', text: '680 kcal', arrow: 'across' },
+    { id: 'protein', text: 'Protein 52g', arrow: 'across' },
+    { id: 'carbs', text: 'Carbs 46g', arrow: 'up' },
+    { id: 'fat', text: 'Fat 28g', arrow: 'up' },
   ],
-};
+} as const;
 
 export const HOW = {
   title: 'Three steps.',
@@ -83,7 +84,6 @@ export const PREMIUM: {
   title: string;
   titleAccent: string;
   rows: { label: string; free: string | boolean; premium: string | boolean }[];
-  notes: string[];
 } = {
   title: 'Start free.',
   titleAccent: 'Go further.',
@@ -93,7 +93,6 @@ export const PREMIUM: {
     { label: 'Daily calories, macros and history', free: true, premium: true },
     { label: 'Weekly and monthly insights', free: false, premium: true },
   ],
-  notes: ["Failed scans don't count.", 'Coming soon: Party Calories and weekly meal plans.'],
 };
 
 export const FAQ = {

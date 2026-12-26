@@ -24,6 +24,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 44px;
   min-height: 44px;
   border-radius: 8px;
   color: var(--ink);
@@ -38,6 +39,8 @@
   color: var(--ink);
 }
 
+/* Phones show the logo mark only. */
+.nav__name,
 .nav__links {
   display: none;
 }
@@ -55,6 +58,12 @@
 
 .nav__link:hover {
   color: var(--ink-muted);
+}
+
+@media (min-width: 768px) {
+  .nav__name {
+    display: inline;
+  }
 }
 
 @media (min-width: 900px) {

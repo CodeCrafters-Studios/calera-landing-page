@@ -66,14 +66,6 @@
   stroke-width: 2;
 }
 
-.premium__notes {
-  margin-top: 24px;
-  color: var(--ink-muted);
-  font-size: 0.9375rem;
-  text-align: center;
-  text-wrap: balance;
-}
-
 @media (min-width: 768px) {
   .premium__table {
     margin-top: 48px;

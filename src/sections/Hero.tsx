@@ -1,10 +1,28 @@
 import { m, useReducedMotion } from 'framer-motion';
 import { PhoneFrame, PhoneScreen } from '../components/PhoneFrame';
+import { StoreLogo } from '../components/StoreLogo';
 import { CTA, HERO } from '../content';
 import './Hero.css';
 
 // Keep in sync with the preload in index.html.
 const HERO_SIZES = '(min-width: 768px) 340px, 62vw';
+
+/** Drawn from the label (left) to the food (right). Labels on the right side mirror it in CSS. */
+const ARROWS = {
+  across: { viewBox: '0 0 78 32', path: 'M3 8C26 -1 54 2 73 22M71 10 73 22 61 20' },
+  up: { viewBox: '0 0 94 84', path: 'M3 74C44 78 76 56 84 8M75 16 84 8 88 19' },
+};
+
+function Arrow({ kind }: { kind: keyof typeof ARROWS }) {
+  const { viewBox, path } = ARROWS[kind];
+
+  return (
+    <svg className={`hero__arrow hero__arrow--${kind}`} viewBox={viewBox}>
+      <path className="hero__arrow-halo" d={path} />
+      <path d={path} />
+    </svg>
+  );
+}
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
@@ -42,6 +60,7 @@ export function Hero() {
             {HERO.labels.map((label) => (
               <li key={label.id} className={`hero__label hero__label--${label.id}`}>
                 <span className="hero__label-card">{label.text}</span>
+                <Arrow kind={label.arrow} />
               </li>
             ))}
           </m.ul>
@@ -55,7 +74,10 @@ export function Hero() {
         <a className="button button--large button--inverse" href={CTA.href}>
           {CTA.label}
         </a>
-        <p className="hero__note">{HERO.note}</p>
+        <p className="hero__note">
+          {HERO.note[0]} <StoreLogo store="App Store" className="hero__store" /> {HERO.note[1]}{' '}
+          <StoreLogo store="Google Play" className="hero__store" />
+        </p>
       </div>
     </section>
   );

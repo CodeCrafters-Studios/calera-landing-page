@@ -8,7 +8,7 @@ export function Nav() {
       <nav className="nav__pill" aria-label="Main">
         <a className="nav__brand" href="#top" aria-label="Calera, back to top">
           <CaleraMark className="nav__mark" />
-          calera
+          <span className="nav__name">calera</span>
         </a>
         <ul className="nav__links">
           {NAV_LINKS.map((link) => (
